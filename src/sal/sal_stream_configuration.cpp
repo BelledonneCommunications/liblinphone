@@ -389,6 +389,7 @@ std::string SalStreamConfiguration::getSdpString() const {
 	std::string acapString;
 	// Iterate over all acaps sets. For every set, get the index of all its members
 	for (const auto &acapSet : acapIndexes) {
+		if (acapSet.empty()) continue;
 		// Do not append | on first element
 		if (!acapString.empty()) {
 			acapString.append("|");
